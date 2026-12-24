@@ -28,6 +28,10 @@ on:
 
 
 
+# Allow the workflow to push the generated files to the output branch
+permissions:
+  contents: write
+
 jobs:
 
   generate:
@@ -44,7 +48,7 @@ jobs:
 
       - name: Checkout Repository
 
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       # Step 2: Generate the snake animations
       - name: Generate GitHub Contributions Snake Animations
@@ -63,7 +67,7 @@ jobs:
 
       - name: Deploy to Output Branch
 
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
 
         with:
 
